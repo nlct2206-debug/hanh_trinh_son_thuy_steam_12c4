@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành trình Sơn Thủy - Nguyễn Lê Cẩm Tú</title>
+    <style>
+        :root {
+            --mountain-color: #2E7D32;
+            --sea-color: #0277BD;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            background-color: #f0f2f5;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR BÊN TRÁI */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            border-right: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            height: 100%;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #2E7D32, #0277BD);
+            color: white;
+            text-align: center;
+        }
+
+        .sidebar-header h1 { margin: 0; font-size: 1.2em; letter-spacing: 1px; }
+        .sidebar-header p { margin: 5px 0 0; font-size: 0.8em; opacity: 0.8; }
+
+        .sidebar-list {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding: 10px 0;
+        }
+
+        .sidebar-list a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.85em;
+            border-bottom: 1px solid #f9f9f9;
+            transition: 0.2s;
+        }
+
+        .sidebar-list a:hover {
+            background-color: #f0f7ff;
+            color: var(--sea-color);
+            padding-left: 25px;
+        }
+
+        .sidebar-list .map-btn {
+            background-color: #fff3e0;
+            color: #e65100;
+            font-weight: bold;
+        }
+
+        /* PHẦN NỘI DUNG CHÍNH */
+        main {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            scroll-behavior: smooth;
+        }
+
+        section { display: flex; flex-direction: column; }
+
+        .section-title {
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mountain-text { color: var(--mountain-color); }
+        .sea-text { color: var(--sea-color); }
+
+        /* CONTAINER LƯỚT NGANG */
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding-bottom: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar { height: 8px; }
+        .horizontal-scroll::-webkit-scrollbar-track { background: #eee; border-radius: 10px; }
+        .horizontal-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+
+        /* THẺ HÌNH CHỮ NHẬT DỌC */
+        .card {
+            flex: 0 0 230px;
+            height: 420px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 65%;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-info h3 {
+            margin: 0;
+            font-size: 1em;
+            color: #222;
+            height: 2.6em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .card-info p {
+            margin: 5px 0 12px;
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        /* NÚT BẤM */
+        .action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.75em;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-info { background-color: #f1f5f9; color: #475569; }
+        .btn-map { background-color: #4285F4; color: white; }
+
+        /* BẢN ĐỒ TỔNG */
+        #total-map {
+            margin-top: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 5px solid white;
+            height: 500px;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 40px;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #ddd;
+        }
+
+        .author-name { font-weight: bold; color: var(--mountain-color); font-size: 1.1em; }
+        .school-name { font-style: italic; color: #777; margin-top: 5px; }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>HÀNH TRÌNH SƠN THỦY</h1>
+            <p>Đắk Lắk</p>
+        </div>
+        <div class="sidebar-list">
+            <a href="#total-map-section" class="map-btn">📍 BẢN ĐỒ TỔNG THỂ</a>
+            <a href="#m1">1. Bảo tàng Cà phê</a>
+            <a href="#m2">2. Thác Dray Nur</a>
+            <a href="#m3">3. Hồ Lắk</a>
+            <a href="#m4">4. Chùa Khải Đoan</a>
+            <a href="#m5">5. Buôn Đôn</a>
+            <a href="#m6">6. Đá Voi Mẹ</a>
+            <a href="#m7">7. Buôn Akô Dhông</a>
+            <a href="#m8">8. Vườn QG Yok Đôn</a>
+            <a href="#m9">9. Khu sinh thái Kotam</a>
+            <a href="#m10">10. Thác Thủy Tiên</a>
+            <a href="#s11">11. Gành Đá Đĩa</a>
+            <a href="#s12">12. Mũi Điện / Hải đăng</a>
+            <a href="#s13">13. Bãi Xép</a>
+            <a href="#s14">14. Vịnh Vũng Rô</a>
+            <a href="#s15">15. Tháp Nhạn</a>
+            <a href="#s16">16. Đầm Ô Loan</a>
+            <a href="#s17">17. Hòn Yến</a>
+            <a href="#s18">18. Cao nguyên Vân Hòa</a>
+            <a href="#s19">19. Tháp Nghinh Phong</a>
+            <a href="#s20">20. Nhất Tự Sơn</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="mountains">
+            <div class="section-title mountain-text">⛰ VÙNG ĐẠI NGÀN</div>
+            <div class="horizontal-scroll">
+                <div class="card" id="m1">
+                    <img src="https://res.klook.com/image/upload/q_85/c_fill,w_1360/v1750862866/pnsimm8fk9zc2aimeuoj.webp" alt="Cà phê">
+                    <div class="card-info"><h3>Bảo tàng Thế giới Cà phê</h3><p>Buôn Ma Thuột</p>
+                    <div class="action-row"><a href="https://www.klook.com/vi/blog/bao-tang-ca-phe-buon-ma-thuoc/" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/B%E1%BA%A3o+tàng+Thế+giới+Cà+phê" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m2">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2023/04/ho-lak-1.jpg?tr=q-70,c-at_max,w-1000,h-600" alt="Dray Nur">
+                    <div class="card-info"><h3>Thác Dray Nur</h3><p>Krông Ana</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/thac-dray-nur/174275" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Thác+Dray+Nur" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m3">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2022/10/thac-dray-nur-1-820x1024.jpg?tr=q-70,c-at_max,w-1000,h-600" alt="Hồ Lắk">
+                    <div class="card-info"><h3>Hồ Lắk</h3><p>Huyện Lắk</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/ho-lak/223728" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Hồ+Lắk" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m4">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2023/05/chua-sac-tu-khai-doan-1.jpg?tr=q-70,c-at_max,w-1000,h-600" alt="Khải Đoan">
+                    <div class="card-info"><h3>Chùa Sắc tứ Khải Đoan</h3><p>Buôn Ma Thuột</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/chua-sac-tu-khai-doan/234824" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Chùa+Sắc+tứ+Khải+Đoan" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m5">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2023/05/buon-don-cover.jpg?tr=q-70,c-at_max,w-500,h-250,dpr-2" alt="Buôn Đôn">
+                    <div class="card-info"><h3>Buôn Đôn</h3><p>Huyện Buôn Đôn</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/buon-don/234808" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Buôn+Đôn" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m6">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2023/05/nui-da-voi-me-1.jpg?tr=q-70,c-at_max,w-1000,h-600" alt="Đá Voi Mẹ">
+                    <div class="card-info"><h3>Đá Voi Mẹ</h3><p>Huyện Lắk</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/nui-da-voi-me/234840" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Núi+Đá+Voi+Mẹ" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m7">
+                    <img src="https://mia.vn/media/uploads/blog-du-lich/kham-pha-thap-cham-yang-prong-vo-cung-co-kinh-o-buon-ma-thuot-02-1652096300.jpg" alt="Ako Dhong">
+                    <div class="card-info"><h3>Tháp Yang Prong</h3><p>Buôn Ma Thuột</p>
+                    <div class="action-row"><a href="https://mia.vn/cam-nang-du-lich/kham-pha-thap-cham-yang-prong-vo-cung-co-kinh-o-buon-ma-thuot-5602" target="_blank" class="btn btn-info">Khám phá</a><a href="https://maps.app.goo.gl/hxCE4c4RXZZep8nSA" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m8">
+                    <img src="https://mia.vn/media/uploads/blog-du-lich/Vuon-quoc-gia-YokDon-diem-den-voi-nhung-trai-nghiem-kho-quen-03-1652222280.jpg" alt="Yok Don">
+                    <div class="card-info"><h3>Vườn quốc gia Yok Đôn</h3><p>Huyện Buôn Đôn</p>
+                    <div class="action-row"><a href="https://mia.vn/cam-nang-du-lich/vuon-quoc-gia-yokdon-diem-den-voi-nhung-trai-nghiem-kho-quen-5676" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Vườn+quốc+gia+Yok+Đôn" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m9">
+                    <img src="https://dulichdaklak.gov.vn/upload/101037/fck/files/1(140).jpg" alt="Kotam">
+                    <div class="card-info"><h3>Khu sinh thái Kotam</h3><p>Buôn Ma Thuột</p>
+                    <div class="action-row"><a href="https://kotam.vn/" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Khu+du+lịch+sinh+thái+Kotam" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="m10">
+                    <img src="https://mia.vn/media/uploads/blog-du-lich/tham-quan-thac-thuy-tien-dep-hut-hon-cung-voi-hoi-ban-than-01-1651551976.jpg" alt="Thủy Tiên">
+                    <div class="card-info"><h3>Thác Thủy Tiên</h3><p>Huyện Krông Năng</p>
+                    <div class="action-row"><a href="https://mia.vn/cam-nang-du-lich/tham-quan-thac-thuy-tien-dep-hut-hon-cung-voi-hoi-ban-than-5422" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Thác+Thủy+Tiên" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sea">
+            <div class="section-title sea-text">🌊 VÙNG BIỂN XANH</div>
+            <div class="horizontal-scroll">
+                <div class="card" id="s11">
+                    <img src="https://statics.vinpearl.com/ganh-da-dia-phu-yen_1751078702.jpg" alt="Gành Đá Đĩa">
+                    <div class="card-info"><h3>Gành Đá Đĩa</h3><p>Huyện Tuy An</p>
+                    <div class="action-row"><a href="https://vinpearl.com/vi/ganh-da-dia-phu-yen" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Gành+Đá+Đĩa" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s12">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2024/03/mui-dien-1-821x1024.jpg?tr=q-70,c-at_max,w-1000,h-600" alt="Mũi Điện">
+                    <div class="card-info"><h3>Mũi Điện / Hải đăng</h3><p>Thị xã Đông Hòa</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/check-in-mui-dien/329786" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Mũi+Điện" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s13">
+                    <img src="https://statics.vinpearl.com/bai-xep-toi-thay-hoa-vang-tren-co-xanh_1750951619.jpg" alt="Bãi Xép">
+                    <div class="card-info"><h3>Bãi Xép</h3><p>Huyện Tuy An</p>
+                    <div class="action-row"><a href="https://vinpearl.com/vi/bai-xep-phu-yen" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Bãi+Xép" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s14">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2024/03/vinh-vung-ro-cover-1.jpg?tr=q-70,c-at_max,w-500,h-250,dpr-2" alt="Vũng Rô">
+                    <div class="card-info"><h3>Vịnh Vũng Rô</h3><p>Thị xã Đông Hòa</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/vinh-vung-ro-thien-duong-du-lich/330198" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Vịnh+Vũng+Rô" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s15">
+                    <img src="https://statics.vinpearl.com/chiem-nguong-thap-nhan-o-phu-yen_1756216773.jpg" alt="Tháp Nhạn">
+                    <div class="card-info"><h3>Tháp Nhạn</h3><p>Thành phố Tuy Hòa</p>
+                    <div class="action-row"><a href="https://vinpearl.com/vi/thap-nhan-phu-yen-dak-lak" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Tháp+Nhạn" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s16">
+                    <img src="https://statics.vinpearl.com/hoang-hon-tren-dam-o-loan_1751796886.jpg" alt="Đầm Ô Loan">
+                    <div class="card-info"><h3>Đầm Ô Loan</h3><p>Huyện Tuy An</p>
+                    <div class="action-row"><a href="https://vinpearl.com/vi/dam-o-loan-phu-yen" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Đầm+Ô+Loan" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s17">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2024/03/hon-yen-cover.jpg?tr=q-70,c-at_max,w-500,h-250,dpr-2" alt="Hòn Yến">
+                    <div class="card-info"><h3>Hòn Yến</h3><p>Huyện Tuy An</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/hon-yen/336354" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Hòn+Yến" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s18">
+                    <img src="https://statics.vinpearl.com/cao-nguyen-van-hoa-phu-yen_1751793392.jpg" alt="Vân Hòa">
+                    <div class="card-info"><h3>Cao nguyên Vân Hòa</h3><p>Huyện Sơn Hòa</p>
+                    <div class="action-row"><a href="https://vinpearl.com/vi/cao-nguyen-van-hoa" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Cao+nguyên+Vân+Hòa" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s19">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2023/01/thap-nghinh-phong-2-768x1024.jpg?tr=q-70,c-at_max,w-1000,h-600" alt="Nghinh Phong">
+                    <div class="card-info"><h3>Tháp Nghinh Phong</h3><p>Thành phố Tuy Hòa</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/thap-nghinh-phong-acc/197130" target="_blank" class="btn btn-info">Khám phá</a><a href="https://www.google.com/maps/search/Tháp+Nghinh+Phong" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+                <div class="card" id="s20">
+                    <img src="https://ik.imagekit.io/tvlk/blog/2023/07/go-and-share-nui-da-bia-phu-yen-7.jpg?tr=q-70,c-at_max,w-500,h-250,dpr-2" alt="Núi Đá Bia">
+                    <div class="card-info"><h3>Núi Đá Bia</h3><p>Hòa Xuân Nam</p>
+                    <div class="action-row"><a href="https://www.traveloka.com/vi-vn/explore/destination/gns-nui-da-bia-phu-yen/251935" target="_blank" class="btn btn-info">Khám phá</a><a href="https://maps.app.goo.gl/EwByKjeDn9usneNy8" target="_blank" class="btn btn-map">Vị trí</a></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="total-map-section">
+            <div class="section-title" style="justify-content: center; color: #444;">🗺️ BẢN ĐỒ HÀNH TRÌNH SƠN THỦY</div>
+            <div id="total-map">
+               <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1oEIAOqRGQXzNMQS3mgp8VugjSD0zn0o&ehbc=2E312F" width="640" height="480"></iframe>
+                </div>
+        </section>
+
+        <footer>
+            <p>Dự án <strong>"Hành trình Sơn Thủy"</strong> được thiết kế bởi <span class="author-name">Nguyễn Lê Cẩm Tú</span></p>
+            <p class="school-name">Trường THPT Nguyễn Văn Linh</p>
+        </footer>
+    </main>
+
+</body>
+</html>
